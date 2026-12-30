@@ -6,7 +6,7 @@
 
 لعبة مراجعة لبكالوريا الجزائر، على هواتف أندرويد 7 وما فوق. تعمل بلا إنترنت، وفيها تحدٍّ بين الأصدقاء عبر نقطة الاتصال.
 
-**[تنزيل آخر نسخة](https://github.com/iTzYoucef/coldwar/releases/latest/download/coldwar.apk)**
+**[صفحة التنزيل](https://bac-histoire-geo.vercel.app)** أو [الملف مباشرة](https://github.com/iTzYoucef/coldwar/releases/latest/download/coldwar.apk)
 
 عند التثبيت، اسمح للهاتف بتثبيت التطبيقات من هذا المصدر. بعدها تصل التحديثات من داخل التطبيق.
 

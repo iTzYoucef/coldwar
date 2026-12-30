@@ -1,0 +1,78 @@
+@font-face{font-family:Lz;src:url(lalezar-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F;font-display:swap}
+@font-face{font-family:Lz;src:url(lalezar-la.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F;font-display:swap}
+@font-face{font-family:Px;src:url(plex-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F;font-display:swap}
+@font-face{font-family:Px;src:url(plex-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F;font-display:swap}
+@font-face{font-family:Px;font-weight:700;src:url(plex-arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F;font-display:swap}
+@font-face{font-family:Px;font-weight:700;src:url(plex-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F;font-display:swap}
+@property --side{syntax:"<color>";inherits:true;initial-value:#98203A}
+:root{--navy:#0C1B33;--blue:#123A72;--red:#98203A;--clay:#B8551C;--gold:#FFD66B;--paper:#F7F4EC;--ink:#14233F;--good:#1F7A50;--bad:#B3261E}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--ink);font:400 18px/1.75 Px,system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:Lz,Px,sans-serif;font-weight:400;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(34px,8vw,56px)}
+.in{max-width:1040px;margin:auto;padding:0 24px}
+img{display:block;max-width:100%;height:auto}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);font:400 25px/1 Lz,Px,sans-serif;padding:19px 34px 15px;border-radius:14px;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{background:#ffe08f}.btn:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* الغلاف المشطور: الأزرق ثابت، والجهة الأخرى تتحول من أحمر التاريخ إلى برتقالي الجغرافيا */
+.hero{--side:var(--red);position:relative;background:var(--side);color:#fff;overflow:hidden;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--blue);clip-path:polygon(0 0,52% 0,47% 14%,54% 29%,48% 43%,55% 57%,48% 72%,53% 86%,49% 100%,0 100%)}
+.rays{position:absolute;z-index:-1;width:2400px;aspect-ratio:1;left:50%;top:62%;transform:translate(-50%,-50%);background:repeating-conic-gradient(#ffffff0d 0 7.5deg,#0000 7.5deg 15deg)}
+.hero .in{padding-top:44px}
+.hero h1{font-size:clamp(52px,15vw,104px);line-height:1.08}
+.hero h1>span{display:block}
+.hero p{font-size:20px;max-width:27em;margin:16px 0 24px}
+.hero small{display:block;margin-top:14px;font-size:16px}
+.roll{color:var(--gold)}.roll i{font-style:normal}
+.phone{width:min(74vw,330px);margin:40px auto 0;border:9px solid var(--navy);border-bottom:0;border-radius:36px 36px 0 0;overflow:hidden;position:relative;aspect-ratio:600/900;background:var(--paper)}
+.phone img{position:absolute;inset:0;width:100%}
+.phone .two{opacity:0}
+
+.try{background:var(--paper);padding:76px 0 84px}
+.q{margin-top:26px;max-width:720px}
+.src{color:var(--red);font-weight:700}
+.ask{background:var(--navy);color:#fff;font-weight:700;font-size:21px;line-height:1.6;border-radius:14px;padding:18px 22px;margin:8px 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{font:700 18px/1.5 Px,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #B9B2A0;border-radius:12px;padding:13px 18px;text-align:center;cursor:pointer;transition:background .25s,border-color .25s}
+.opts button:hover:enabled{border-color:var(--ink)}
+.opts button:disabled{color:var(--ink);cursor:default}
+.opts .ok{background:#BFE5D0;border-color:var(--good)}.opts .no{background:#F5C1BD;border-color:var(--bad)}
+.fb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:18px;min-height:60px}
+.fb p{flex:1 1 300px}.fb b{color:var(--good)}.fb b.x{color:var(--bad)}
+.fb button{font:400 21px/1 Lz,Px,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:16px 26px 12px;cursor:pointer}
+
+.duel{background:var(--blue);color:#fff;padding:76px 0 0;overflow:hidden}
+.duel p{font-size:19px;max-width:30em;margin-top:12px}
+.phone.cut{aspect-ratio:600/760}
+.how{background:var(--gold);padding:76px 0 84px}
+.how ol{list-style:none;padding:0;margin:26px 0 34px;counter-reset:n;max-width:720px}
+.how li{counter-increment:n;position:relative;padding:14px 62px 14px 0;font-size:19px;border-top:2px solid #14233f2e}
+.how li:before{content:counter(n);position:absolute;right:6px;top:6px;font:400 40px/1.25 Lz}
+.how .btn{background:var(--navy);color:#fff}.how .btn:hover{background:var(--blue)}.how :focus-visible{outline-color:var(--navy)}
+footer{color:#fff;padding:34px 0 44px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
+footer b{font:400 24px/1.3 Lz;color:var(--gold)}footer span{color:#c9d2e3}
+
+@media(min-width:820px){
+.hero .in,.duel .in{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:end}
+.hero .in{min-height:min(88vh,760px);padding-top:70px}
+.hero .txt{align-self:center;padding-bottom:50px}
+.duel .in>div:first-child{align-self:center;padding-bottom:76px}
+.phone{margin-top:0}
+}
+@media(prefers-reduced-motion:no-preference){
+.hero{animation:side 9s ease-in-out infinite}
+.roll{display:grid!important;overflow:hidden}.roll i{display:none}
+.roll span{grid-area:1/1;animation:w1 9s cubic-bezier(.6,0,.2,1) infinite}.roll span+span{animation-name:w2}
+.phone .two{animation:swap 9s cubic-bezier(.6,0,.2,1) infinite}
+.rays{animation:spin 160s linear infinite}
+}
+@media(prefers-reduced-motion:reduce){.roll span{display:block}html{scroll-behavior:auto}}
+@keyframes side{0%,42%{--side:#98203A}50%,92%{--side:#B8551C}100%{--side:#98203A}}
+@keyframes w1{0%,42%{transform:none;opacity:1}50%{transform:translateY(-100%);opacity:0}51%,91%{transform:translateY(100%);opacity:0}100%{transform:none;opacity:1}}
+@keyframes w2{0%,42%{transform:translateY(100%);opacity:0}50%,92%{transform:none;opacity:1}100%{transform:translateY(-100%);opacity:0}}
+@keyframes swap{0%,42%{opacity:1;clip-path:inset(0 0 0 100%)}50%,92%{opacity:1;clip-path:inset(0)}100%{opacity:1;clip-path:inset(0 100% 0 0)}}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}

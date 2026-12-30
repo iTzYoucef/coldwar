@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "redirects": [{ "source": "/get", "destination": "https://github.com/iTzYoucef/coldwar/releases/latest/download/coldwar.apk", "permanent": false }],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "Content-Security-Policy", "value": "default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "no-referrer" } ] },
+    { "source": "/a/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
+  ]
+}
