@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
-  "redirects": [{ "source": "/get", "destination": "https://github.com/iTzYoucef/coldwar/raw/apk-1.7.0/Bac-Histoire-Geo.apk", "permanent": false }],
+  "redirects": [{ "source": "/get", "destination": "https://github.com/iTzYoucef/coldwar/releases/latest/download/Bac-Histoire-Geo.apk", "permanent": false }],
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "Content-Security-Policy", "value": "default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" },
