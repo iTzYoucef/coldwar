@@ -7,17 +7,26 @@ permissions:
   contents: write
 jobs:
   release:
-    runs-on: ubuntu-latest
+    # ثلاثة أنواع من الأجهزة: أول من يفرغ ينشر، والبقية تجد النسخة منشورة فتتوقف
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - name: check files
         run: |
-          test "$(jq -r .sha256 files/version.json)" = "$(sha256sum files/coldwar.apk | cut -d' ' -f1)"
-          test "$(jq -r .size files/version.json)" = "$(stat -c %s files/coldwar.apk)"
-          test "v$(jq -r .name files/version.json)" = "$GITHUB_REF_NAME"
+          test "$(jq -r .sha256 files/version.json | tr -d '\r')" = "$(sha256sum files/coldwar.apk | cut -d' ' -f1)"
+          test "$(jq -r .size files/version.json | tr -d '\r')" = "$(stat -c %s files/coldwar.apk)"
+          test "v$(jq -r .name files/version.json | tr -d '\r')" = "$GITHUB_REF_NAME"
           jq -r .notes files/version.json > notes.md
           # coldwar.apk يطلبه التطبيق للتحديث، والثاني نسخة باسم واضح لصفحة التنزيل
           cp files/coldwar.apk Bac-Histoire-Geo.apk
-      - run: gh release create "$GITHUB_REF_NAME" Bac-Histoire-Geo.apk files/coldwar.apk files/version.json --title "التاريخ والجغرافيا ${GITHUB_REF_NAME#v}" --notes-file notes.md --latest
+      - run: gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" Bac-Histoire-Geo.apk files/coldwar.apk files/version.json --title "التاريخ والجغرافيا ${GITHUB_REF_NAME#v}" --notes-file notes.md --latest
         env:
           GH_TOKEN: ${{ github.token }}
